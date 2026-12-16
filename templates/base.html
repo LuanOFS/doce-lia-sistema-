@@ -1,0 +1,50 @@
+{# Ajuda: guia do professor E20 #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Doce Lia · Doces artesanais{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/logo.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/ds.css' %}">
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <script src="{% static 'js/toast.js' %}" defer></script>
+    <script src="{% static 'js/mascaras.js' %}" defer></script>
+  </head>
+  <body>
+    {% include "partials/_navbar.html" %}
+    <main>
+      {% if messages %}
+        <div class="container mensagens" data-mensagens-toast>
+          {% for mensagem in messages %}
+            <div class="alerta alerta--{{ mensagem.tags }}">{{ mensagem }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block conteudo %}{% endblock %}
+    </main>
+    {% include "partials/_footer.html" %}
+    {% include "partials/_carrinho_flutuante.html" %}
+    {% if not request.COOKIES.aviso_cookies %}
+      <aside class="aviso-cookies" aria-label="Aviso de cookies">
+        <div class="container aviso-cookies__conteudo">
+          <p>
+            O <strong>csrftoken</strong> é de segurança: protege os formulários e o site não funciona sem ele.
+            Se você aceitar, guardamos também as suas escolhas da última encomenda, para ela já vir marcada:
+            a forma (entrega ou retirada), a zona, o produto e o tamanho do bolo, e a categoria que você viu
+            no cardápio. Nome, telefone, endereço e sabor nunca vão para cookie. Recusar apaga essas escolhas.
+          </p>
+          <form method="post" action="{% url 'responder_cookies' %}" class="aviso-cookies__botoes">
+            {% csrf_token %}
+            <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+            <button class="btn" name="resposta" value="sim">Aceitar</button>
+            <button class="btn" name="resposta" value="nao">Recusar</button>
+          </form>
+        </div>
+      </aside>
+    {% endif %}
+  </body>
+</html>
