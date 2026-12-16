@@ -12,3 +12,6 @@ media/
 .env
 # Static juntado pelo collectstatic (gerado de novo a cada deploy)
 staticfiles/
+
+BUGS_E_MELHORIAS.md
+COMANDOS-DJANGO.md
