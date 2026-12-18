@@ -68,8 +68,9 @@ SESSION_COOKIE_SECURE = USAR_HTTPS  # o cookie do login só viaja com cadeado
 CSRF_COOKIE_SECURE = USAR_HTTPS  # o cookie de proteção dos formulários também
 # HSTS: o navegador decora que este site só abre com HTTPS. 1 hora basta para um site de teste;
 # sem preload, porque o endereço *.azurewebsites.net é temporário.
-SECURE_HSTS_SECONDS = 3600 if USAR_HTTPS else 0
+SECURE_HSTS_SECONDS = 31536000 if USAR_HTTPS else 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = USAR_HTTPS
+SECURE_HSTS_PRELOAD = False
 
 
 # Application definition
